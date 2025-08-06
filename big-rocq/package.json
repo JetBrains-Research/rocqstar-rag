@@ -74,7 +74,7 @@
     "path": "^0.12.7",
     "pino": "^9.6.0",
     "pino-pretty": "^13.0.0",
-    "tmp": "^0.2.3",
+    "tmp": "^0.2.4",
     "toml": "^3.0.0",
     "ts-command-line-args": "^2.5.1",
     "ts-progress": "^0.1.9",
