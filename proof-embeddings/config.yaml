@@ -1,12 +1,12 @@
 project_name: "coq-theorem-embedding"
-experiment_name: "infonce-final-1"
+experiment_name: "final-1"
 log_level: "INFO"
 
 dataset:
   dataset_path: "./data/"
   rankin_ds_path_statements: "./data/imm/basic/Events_statements.json"
   rankin_ds_path_references: "./sanityCheckSet/reference_premises.json"
-  samples_from_single_anchor: 150
+  samples_from_single_anchor: 300
   train_split: 0.7
   val_split: 0.2
   test_split: 0.1
@@ -26,18 +26,18 @@ threshold_hard_neg: 0.45
 # In InfoNCE loss, one query is 1 positive and k negatives
 # We maximize the similarity of the query with the
 # positive and minimize it with the negatives
-k_negatives: 4
+k_negatives: 100
 
 steps: 22000
-batch_size: 32
+batch_size: 8
 warmup_ratio: 0.1
 learning_rate: 4e-6
 random_seed: 52
 
 wandb:
-  enabled: false
+  enabled: true
   project: "coq-embeddings"
-  entity: "********"
+  entity: "kozyrev-andreiii2016"
   tags: ["dyn-lr", "InfoNCE", "hard-negatives", "codebert"]
 
 evaluation:

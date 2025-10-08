@@ -11,6 +11,7 @@ from .dataloader import DynamicQueryDataLoader, RankingDataLoader
 from .losses import InfoNCELoss
 from .metrics import precision_at_k, recall_at_k, f_scores, compute_correlation_scores
 from .model import RocqStatementEmbedder
+import numpy as np
 
 logger = logging.getLogger(__name__)
 
@@ -108,6 +109,11 @@ def evaluate_ranking_ability(
             pearson_corr, _, spearman_corr, _ = compute_correlation_scores(
                 predicted, trues
             )
+
+            if pearson_corr is None or np.isnan(pearson_corr):
+                pearson_corr = 0.0
+            if spearman_corr is None or np.isnan(spearman_corr):
+                spearman_corr = 0.0
 
             precisions.append(precision)
             recalls.append(recall)

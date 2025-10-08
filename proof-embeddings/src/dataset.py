@@ -180,7 +180,7 @@ class TrainingDataset(Dataset):
 
     def __len__(self):
         # Infinite length (due to step-based training)
-        return int(1e9)
+        return int(1e8)
 
     def __getitem__(self, index: int):
         while True:
